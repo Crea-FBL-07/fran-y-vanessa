@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fran & Vanessa • Nuestra Historia de Amor</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Tipografías románticas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti para la celebración del "Sí" -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            script: ['"Great Vibes"', 'cursive'],
+                            serif: ['"Playfair Display"', 'serif'],
+                            sans: ['"Lato"', 'sans-serif'],
+                        },
+                        colors: {
+                            cream: '#FFF7F7',
+                            blush: '#FFE0E6',
+                            roseSoft: '#FF4D6D',
+                            roseDeep: '#D90429',
+                            crimson: '#A4133C',
+                            burgundy: '#590D22',
+                            goldSoft: '#E5B84B',
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados y animaciones románticas en tonos rojos */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background: linear-gradient(145deg, #FFF5F6 0%, #FFE0E6 48%, #FFC9D6 100%);
+            color: #4A0E1C;
+            overflow-x: hidden;
+        }
+
+        /* Canvas de cascada romántica continua en rojo pasión y pétalos */
+        #cascade-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Ráfaga extra en cascada al decir que SÍ */
+        .burst-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 45;
+            top: -8vh;
+            animation: burstCascade ease-in forwards;
+        }
+
+        @keyframes burstCascade {
+            0% {
+                transform: translateY(-5vh) rotate(-15deg) scale(0.75);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(112vh) rotate(260deg) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* Brillo rojo y dorado sutil */
+        .red-gold-shimmer {
+            background: linear-gradient(90deg, #A4133C 0%, #FF2A55 35%, #E5B84B 55%, #D90429 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4.5s linear infinite;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 220% center;
+            }
+        }
+
+        /* Latido suave para el corazón central */
+        .heartbeat {
+            animation: heartbeat 1.6s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.2); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.14); }
+            60% { transform: scale(1); }
+        }
+
+        /* Efecto cristal romántico con acento rojo */
+        .glass-card {
+            background: rgba(255, 250, 251, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(217, 4, 41, 0.24);
+            box-shadow: 0 18px 40px -12px rgba(164, 19, 60, 0.2);
+        }
+
+        /* Animación de aparición al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Línea vertical de la línea de tiempo en rojo carmesí y dorado */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: linear-gradient(to bottom, transparent, #D90429, #A4133C, #E5B84B, transparent);
+            transform: translateX(-50%);
+            border-radius: 999px;
+        }
+        @media (max-width: 768px) {
+            .timeline-line::before {
+                left: 24px;
+            }
+        }
+
+        /* Indicador visual en modo edición */
+        body.edit-mode-active .editable-highlight {
+            outline: 2px dashed rgba(217, 4, 41, 0.55);
+            outline-offset: 4px;
+            border-radius: 12px;
+        }
+
+        /* Ocultar scrollbar en el carrete horizontal manteniendo el deslizamiento táctil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Transición suave al cambiar de vista/página */
+        .page-view {
+            animation: fadePageIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes fadePageIn {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased relative selection:bg-roseDeep selection:text-white">
+
+    <!-- Canvas de cascada continua de corazones rojos, pétalos carmesí y destellos -->
+    <canvas id="cascade-canvas" aria-hidden="true"></canvas>
+
+    <!-- PANTALLA ROMÁNTICA DE BIENVENIDA CON CLAVE SECRETA -->
+    <div id="secret-lock-screen" class="fixed inset-0 z-[60] flex items-center justify-center px-4 bg-gradient-to-br from-[#FFF0F3]/95 via-[#FFD6E0]/95 to-[#FFB3C6]/95 backdrop-blur-xl transition-all duration-700">
+        <div class="glass-card rounded-3xl max-w-md w-full p-7 sm:p-9 text-center border-2 border-roseDeep/40 shadow-2xl relative overflow-hidden">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-br from-roseDeep to-burgundy text-white flex items-center justify-center shadow-lg">
+                <i data-lucide="lock-heart" class="w-8 h-8"></i>
+            </div>
+
+            <span class="text-[11px] uppercase tracking-[0.25em] text-crimson font-bold">Acceso Privado • Solo Para Ti</span>
+            <h2 class="font-script text-5xl text-burgundy mt-1 mb-2">
+                Hola, Treisy Vanessa
+            </h2>
+            <p class="font-serif italic text-sm sm:text-base text-burgundy/85 mb-6 leading-relaxed">
+                "Este rincón de nuestra historia está guardado bajo llave. Ingresa nuestra clave secreta para abrir tu sorpresa..."
+            </p>
+
+            <form onsubmit="unlockWithSecretCode(event)" class="space-y-4">
+                <div class="relative">
+                    <input type="password" id="secret-code-input" required autocomplete="off" placeholder="Escribe la clave secreta..." class="w-full px-4 py-3.5 pr-11 rounded-2xl border-2 border-roseDeep/30 focus:border-roseDeep focus:outline-none text-center text-base font-medium tracking-wider bg-white/95 text-burgundy shadow-inner">
+                    <button type="button" onclick="toggleSecretInputVisibility()" title="Mostrar u ocultar clave" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-burgundy/55 hover:text-roseDeep p-1">
+                        <i id="secret-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <p id="secret-error-msg" class="hidden text-xs font-semibold text-roseDeep bg-blush/90 py-2 px-3 rounded-xl border border-roseDeep/30">
+                    Ups, esa no es la clave secreta. Inténtalo de nuevo, mi amor ❤️
+                </p>
+
+                <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-roseDeep via-crimson to-burgundy text-white font-semibold text-sm sm:text-base shadow-lg hover:shadow-roseDeep/40 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                    <span>Abrir Nuestra Historia</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Reproductor de audio oculto para la canción al decir "Sí" -->
+    <audio id="love-song-player" preload="auto" loop></audio>
+
+    <!-- Notificación Toast flotante -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-gradient-to-r from-burgundy via-crimson to-roseDeep text-white px-6 py-3 rounded-full shadow-2xl border border-roseSoft/40 flex items-center gap-3 text-sm font-medium">
+            <i data-lucide="heart" class="w-4 h-4 text-white fill-white"></i>
+            <span id="toast-message">Mensaje guardado</span>
+        </div>
+    </div>
+
+    <!-- Barra superior flotante de controles -->
+    <nav class="sticky top-0 z-40 px-4 py-3 bg-white/85 backdrop-blur-md border-b border-roseDeep/20 transition-all">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <button onclick="switchPage('presentacion')" class="font-script text-3xl text-burgundy hover:text-roseDeep transition-colors cursor-pointer">
+                Fran <span class="text-roseDeep">&</span> Vanessa
+            </button>
+
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Botón discreto de Música / Canción del Sí -->
+                <button onclick="openSongModal()" title="Configurar canción para el 'Sí'" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium transition-all border border-roseDeep/30 bg-blush/80 text-burgundy hover:bg-roseDeep hover:text-white">
+                    <i data-lucide="music" class="w-3.5 h-3.5"></i>
+                    <span id="nav-song-label" class="hidden md:inline max-w-[130px] truncate">Canción del Sí</span>
+                </button>
+
+                <!-- Botón discreto para pausar o activar la cascada roja -->
+                <button id="toggle-cascade-btn" onclick="toggleCascade()" title="Pausar o activar cascada romántica" class="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-medium transition-all border border-roseDeep/25 bg-white/90 text-crimson hover:bg-blush">
+                    <i id="cascade-icon" data-lucide="sparkles" class="w-3.5 h-3.5 text-roseDeep"></i>
+                    <span id="cascade-btn-text" class="hidden lg:inline">Cascada: Activa</span>
+                </button>
+
+                <!-- Botón Modo Edición -->
+                <button id="toggle-edit-btn" onclick="toggleEditMode()" class="flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all shadow-sm border border-roseDeep/40 bg-white text-burgundy hover:bg-blush">
+                    <i data-lucide="pencil" class="w-4 h-4 text-roseDeep"></i>
+                    <span id="edit-btn-text">Editar</span>
+                </button>
+
+                <!-- Botón Compartir / Exportar HTML -->
+                <button onclick="openShareModal()" class="flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-gradient-to-r from-crimson via-roseDeep to-burgundy text-white shadow-md hover:shadow-lg hover:scale-[1.02] transition-all">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Guardar / Compartir</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra de herramientas extra visible solo en Modo Edición -->
+        <div id="edit-toolbar" class="hidden max-w-5xl mx-auto mt-3 pt-2.5 border-t border-roseDeep/20 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 text-burgundy font-medium">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-roseDeep animate-ping"></span>
+                <span>Modo Edición: Personaliza canción, fecha, clave secreta, textos o fotos.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="openSecretCodeModal()" class="px-3 py-1.5 rounded-full bg-white text-crimson border border-roseDeep/40 font-medium hover:bg-roseDeep hover:text-white transition flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Clave Secreta
+                </button>
+                <button onclick="openSongModal()" class="px-3 py-1.5 rounded-full bg-roseDeep text-white font-medium hover:bg-burgundy transition flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="music" class="w-3.5 h-3.5"></i> Elegir Canción
+                </button>
+                <button onclick="openDateTimerModal()" class="px-3 py-1.5 rounded-full bg-burgundy text-white font-medium hover:bg-roseDeep transition flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> Fecha y Contador
+                </button>
+                <button onclick="resetProposalState()" class="px-3 py-1.5 rounded-full bg-white text-roseDeep border border-roseDeep/40 font-semibold hover:bg-roseDeep hover:text-white transition flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reiniciar estado del "Sí"
+                </button>
+                <button onclick="openMemoryModal()" class="px-3 py-1.5 rounded-full bg-roseDeep text-white font-medium hover:bg-crimson transition flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Nuevo Capítulo
+                </button>
+                <button onclick="exportJSON()" class="px-3 py-1.5 rounded-full bg-white text-burgundy border border-roseDeep/30 hover:bg-cream transition flex items-center gap-1">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i> JSON
+                </button>
+                <label class="px-3 py-1.5 rounded-full bg-white text-burgundy border border-roseDeep/30 hover:bg-cream transition flex items-center gap-1 cursor-pointer">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i> Cargar JSON
+                    <input type="file" accept=".json" onchange="importJSON(event)" class="hidden">
+                </label>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PORTADA PRINCIPAL SIEMPRE VISIBLE + MENÚ EN CARRETE DESLIZABLE ABAJO -->
+    <header id="inicio" class="relative z-10 pt-8 pb-6 sm:pt-12 sm:pb-8 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-roseDeep/35 text-xs sm:text-sm uppercase tracking-widest text-crimson font-semibold mb-4 shadow-sm">
+                <i data-lucide="heart" class="w-3.5 h-3.5 text-roseDeep fill-roseDeep"></i>
+                <span>Para mi querida Treisy Vanessa</span>
+                <i data-lucide="heart" class="w-3.5 h-3.5 text-roseDeep fill-roseDeep"></i>
+            </div>
+
+            <h1 class="font-script text-6xl sm:text-8xl text-burgundy drop-shadow-sm mb-2">
+                Fran <span class="red-gold-shimmer">&</span> Vanessa
+            </h1>
+
+            <p id="hero-subtitle" class="font-serif italic text-base sm:text-xl text-burgundy/90 max-w-2xl mx-auto mb-4 leading-relaxed editable-highlight">
+                "Cada día a tu lado es una página nueva que quiero seguir escribiendo contigo por siempre, mi querida Treisy Vanessa."
+            </p>
+
+            <!-- Botón para editar subtítulo en modo edición -->
+            <div class="edit-only hidden mb-4">
+                <button onclick="editHeroText()" class="px-4 py-1.5 rounded-full bg-white border border-roseDeep/40 text-xs font-medium text-burgundy hover:bg-blush transition inline-flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5 text-roseDeep"></i> Editar frase de bienvenida
+                </button>
+            </div>
+
+            <!-- MENÚ TIPO CARRETE HORIZONTAL DEBAJO DE LA PORTADA -->
+            <div class="mt-6 max-w-3xl mx-auto">
+                <div class="flex items-center justify-between px-2 mb-2">
+                    <span class="text-[11px] uppercase tracking-widest text-crimson/80 font-semibold flex items-center gap-1.5">
+                        <i data-lucide="compass" class="w-3.5 h-3.5 text-roseDeep"></i> Explora nuestras secciones
+                    </span>
+                    <div class="flex items-center gap-1.5 sm:hidden">
+                        <button onclick="scrollCarousel(-1)" aria-label="Anterior" class="p-1.5 rounded-full bg-white/90 border border-roseDeep/25 text-burgundy shadow-sm">
+                            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="scrollCarousel(1)" aria-label="Siguiente" class="p-1.5 rounded-full bg-white/90 border border-roseDeep/25 text-burgundy shadow-sm">
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="menu-carousel" class="flex items-stretch gap-3 sm:gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory py-2 px-1 sm:justify-center">
+                    <!-- Tarjeta 1 del Carrete: Presentación -->
+                    <button id="nav-card-presentacion" onclick="switchPage('presentacion')" class="menu-carousel-card snap-center shrink-0 w-[235px] sm:w-[225px] text-left p-4 rounded-2xl border-2 transition-all duration-300 cursor-pointer bg-white/95 border-roseDeep shadow-lg scale-[1.02]">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="w-9 h-9 rounded-xl bg-roseDeep text-white flex items-center justify-center shadow-sm">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            </span>
+                            <span class="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-blush text-crimson">01 • Inicio</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-base text-burgundy">Presentación</h3>
+                        <p class="text-xs text-burgundy/75 mt-0.5 line-clamp-2">Nuestra portada, foto principal y el contador de nuestro tiempo.</p>
+                    </button>
+
+                    <!-- Tarjeta 2 del Carrete: Momento importante del Sí -->
+                    <button id="nav-card-momento-si" onclick="switchPage('momento-si')" class="menu-carousel-card snap-center shrink-0 w-[235px] sm:w-[225px] text-left p-4 rounded-2xl border-2 transition-all duration-300 cursor-pointer bg-white/80 border-roseDeep/20 hover:border-roseDeep/60 hover:bg-white">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="w-9 h-9 rounded-xl bg-blush text-roseDeep flex items-center justify-center">
+                                <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                            </span>
+                            <span class="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-blush/80 text-crimson">02 • La Pedida</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-base text-burgundy">Momento del "Sí"</h3>
+                        <p class="text-xs text-burgundy/75 mt-0.5 line-clamp-2">¿Quieres ser mi enamorada?, nuestra canción y fecha exacta.</p>
+                    </button>
+
+                    <!-- Tarjeta 3 del Carrete: Historia -->
+                    <button id="nav-card-historia" onclick="switchPage('historia')" class="menu-carousel-card snap-center shrink-0 w-[235px] sm:w-[225px] text-left p-4 rounded-2xl border-2 transition-all duration-300 cursor-pointer bg-white/80 border-roseDeep/20 hover:border-roseDeep/60 hover:bg-white">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="w-9 h-9 rounded-xl bg-blush text-roseDeep flex items-center justify-center">
+                                <i data-lucide="book-heart" class="w-4 h-4"></i>
+                            </span>
+                            <span class="text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded-full bg-blush/80 text-crimson">03 • Recuerdos</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-base text-burgundy">Nuestra Historia</h3>
+                        <p class="text-xs text-burgundy/75 mt-0.5 line-clamp-2">Capítulos editables, momentos vividos y galería de fotos.</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         PÁGINA 1: PRESENTACIÓN (Foto Principal + Contador Juntos)
+    ====================================================================== -->
+    <main id="page-presentacion" class="page-view relative z-10 pb-14 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <!-- Foto Principal de Portada (Editable) -->
+            <div class="relative max-w-md mx-auto mb-10 group">
+                <div class="absolute -inset-2 bg-gradient-to-r from-roseDeep via-crimson to-roseSoft rounded-3xl blur opacity-40 group-hover:opacity-60 transition duration-500"></div>
+                <div class="relative rounded-3xl overflow-hidden border-4 border-white shadow-2xl bg-blush aspect-[4/3]">
+                    <img id="cover-photo" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80" alt="Fran y Treisy Vanessa" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/FFE0E6/590D22?text=Fran+%26+Vanessa'">
+                    
+                    <!-- Botón flotante siempre accesible para cambiar foto de portada -->
+                    <button onclick="openPhotoModal()" class="absolute bottom-3 right-3 bg-roseDeep/95 hover:bg-burgundy text-white px-4 py-2 rounded-full text-xs font-medium shadow-lg flex items-center gap-1.5 backdrop-blur-sm transition hover:scale-105">
+                        <i data-lucide="camera" class="w-4 h-4"></i> Cambiar Foto
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contador Editable de Tiempo Juntos (Inicia al pulsar "¡Sí, quiero!") -->
+            <div id="contador-juntos" class="glass-card rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto border-2 border-roseDeep/30">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-2 mb-4">
+                    <p class="text-xs sm:text-sm uppercase tracking-widest text-crimson font-semibold text-center sm:text-left">
+                        Nuestra fecha especial: <span id="display-start-date" onclick="openDateTimerModal()" title="Clic para editar fecha" class="underline decoration-roseDeep/60 cursor-pointer hover:text-roseDeep editable-highlight">7 de Diciembre, 2026</span>
+                    </p>
+
+                    <button onclick="openDateTimerModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blush/90 hover:bg-roseDeep hover:text-white text-crimson text-xs font-semibold border border-roseDeep/35 transition shadow-sm">
+                        <i data-lucide="calendar-cog" class="w-3.5 h-3.5"></i>
+                        <span>Editar Fecha y Hora</span>
+                    </button>
+                </div>
+
+                <!-- Mensaje romántico mientras espera que Treisy Vanessa presione "¡Sí, quiero!" -->
+                <div id="timer-locked-banner" class="mb-5 px-4 py-3 rounded-2xl bg-gradient-to-r from-blush/90 via-white to-blush/90 border border-roseDeep/30 text-xs sm:text-sm text-burgundy flex flex-wrap items-center justify-center gap-2 shadow-inner">
+                    <i data-lucide="heart-handshake" class="w-4 h-4 text-roseDeep shrink-0 animate-pulse"></i>
+                    <span class="font-serif italic text-sm sm:text-base">Esperando nuestro <strong>"Sí"</strong> para empezar a contar cada segundo...</span>
+                    <button onclick="switchPage('momento-si')" class="underline font-semibold text-roseDeep hover:text-burgundy ml-1 cursor-pointer">Ir al Momento del "Sí" →</button>
+                </div>
+
+                <!-- Badge visible cuando el contador ya está corriendo en vivo -->
+                <div id="timer-active-badge" class="hidden mb-5 px-4 py-1.5 rounded-full bg-roseDeep/10 border border-roseDeep/30 text-xs font-semibold text-crimson inline-flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-roseDeep animate-ping"></span>
+                    <span>Contando cada segundo juntos desde nuestro "¡Sí, quiero!" ❤️</span>
+                </div>
+
+                <!-- Días, Horas, Minutos y Segundos en vivo -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-center">
+                    <div class="bg-white/95 rounded-2xl p-3.5 sm:p-4 border border-roseDeep/25 shadow-sm">
+                        <span id="timer-days" class="block font-serif text-3xl sm:text-4xl font-bold text-burgundy">00</span>
+                        <span class="text-[11px] sm:text-xs text-crimson uppercase tracking-wider font-semibold">Días</span>
+                    </div>
+                    <div class="bg-white/95 rounded-2xl p-3.5 sm:p-4 border border-roseDeep/25 shadow-sm">
+                        <span id="timer-hours" class="block font-serif text-3xl sm:text-4xl font-bold text-burgundy">00</span>
+                        <span class="text-[11px] sm:text-xs text-crimson uppercase tracking-wider font-semibold">Horas</span>
+                    </div>
+                    <div class="bg-white/95 rounded-2xl p-3.5 sm:p-4 border border-roseDeep/25 shadow-sm">
+                        <span id="timer-minutes" class="block font-serif text-3xl sm:text-4xl font-bold text-burgundy">00</span>
+                        <span class="text-[11px] sm:text-xs text-crimson uppercase tracking-wider font-semibold">Minutos</span>
+                    </div>
+                    <div class="bg-white/95 rounded-2xl p-3.5 sm:p-4 border-2 border-roseDeep/40 shadow-sm">
+                        <span id="timer-seconds" class="block font-serif text-3xl sm:text-4xl font-bold text-roseDeep">00</span>
+                        <span class="text-[11px] sm:text-xs text-roseDeep uppercase tracking-wider font-bold">Segundos</span>
+                    </div>
+                </div>
+
+                <!-- Botón siguiente sección -->
+                <div class="mt-7 pt-5 border-t border-roseDeep/15 flex justify-center">
+                    <button onclick="switchPage('momento-si')" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-roseDeep to-burgundy text-white text-xs sm:text-sm font-semibold shadow-md hover:shadow-lg hover:scale-105 transition">
+                        <span>Continuar al Momento Importante del "Sí"</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         PÁGINA 2: MOMENTO IMPORTANTE DEL "SÍ" (Pedida + Canción Romántica)
+    ====================================================================== -->
+    <section id="page-momento-si" class="page-view hidden relative z-10 pb-14 px-4">
+        <div class="max-w-3xl mx-auto">
+            <div class="glass-card rounded-3xl p-7 sm:p-12 text-center relative overflow-hidden border-2 border-roseDeep/35">
+                <!-- Adorno superior -->
+                <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-blush flex items-center justify-center border border-roseDeep/30 shadow-inner">
+                    <i data-lucide="heart" class="w-8 h-8 text-roseDeep fill-roseDeep heartbeat"></i>
+                </div>
+
+                <span class="text-xs uppercase tracking-[0.25em] text-crimson font-semibold">Momento Importante • El Inicio de Todo</span>
+                <h2 class="font-script text-5xl sm:text-6xl text-burgundy mt-2 mb-5">
+                    ¿Quieres ser mi enamorada?
+                </h2>
+
+                <!-- Selector discreto de canción para cuando pulse el "Sí" -->
+                <div class="mb-6 inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-white/90 border border-roseDeep/25 shadow-sm text-xs">
+                    <i data-lucide="music" class="w-3.5 h-3.5 text-roseDeep"></i>
+                    <span class="text-burgundy/80">Canción al decir "Sí": <strong id="proposal-song-name" class="text-crimson">Melodía Romántica Integrada</strong></span>
+                    <button onclick="openSongModal()" class="ml-1 px-2.5 py-0.5 rounded-full bg-blush text-burgundy font-semibold hover:bg-roseDeep hover:text-white transition">
+                        Cambiar canción
+                    </button>
+                </div>
+
+                <p id="proposal-letter" class="font-serif text-base sm:text-lg text-burgundy/90 leading-relaxed mb-8 max-w-xl mx-auto editable-highlight">
+                    Treisy Vanessa, desde que llegaste a mi vida iluminaste mis días con tu sonrisa y tu forma tan especial de ser. Hoy y siempre quiero volver a hacerte la pregunta que cambió mi mundo: ¿Me harías el hombre más feliz aceptando caminar de mi mano en esta hermosa historia?
+                </p>
+
+                <div class="edit-only hidden mb-6">
+                    <button onclick="editProposalLetter()" class="px-4 py-1.5 rounded-full bg-white border border-roseDeep/40 text-xs font-medium text-burgundy hover:bg-blush transition inline-flex items-center gap-1.5">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5 text-roseDeep"></i> Editar carta de la pedida
+                    </button>
+                </div>
+
+                <!-- Interacción Romántica: Botón SÍ y Botón NO juguetón -->
+                <div id="proposal-interaction" class="relative min-h-[120px] flex flex-wrap items-center justify-center gap-4 pt-4">
+                    <button id="btn-yes" onclick="acceptProposal()" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-roseDeep via-crimson to-burgundy text-white font-semibold text-base sm:text-lg shadow-xl hover:shadow-roseDeep/50 hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-2 cursor-pointer z-20">
+                        <i data-lucide="heart" class="w-5 h-5 fill-white"></i>
+                        <span>¡Sí, quiero!</span>
+                    </button>
+
+                    <div id="btn-no-wrapper" class="relative inline-flex flex-col items-center transition-transform duration-300 ease-out z-10">
+                        <!-- Burbuja tierna flotante que aparece al intentar tocar el botón -->
+                        <span id="no-sweet-bubble" class="hidden mb-1.5 px-3 py-1 rounded-full bg-burgundy text-white text-[11px] font-medium shadow-md whitespace-nowrap animate-bounce">
+                            ¡Ese botón es tímido! ❤️
+                        </span>
+                        <button id="btn-no" onmouseover="dodgeNoButton()" ontouchstart="dodgeNoButton(event)" onclick="dodgeNoButton(event)" class="px-6 py-3 rounded-full bg-white text-burgundy/80 border border-roseDeep/30 font-medium text-sm sm:text-base shadow-sm hover:border-roseDeep/60 transition-colors cursor-pointer select-none">
+                            Déjame pensarlo...
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mensaje romántico tras decir SÍ -->
+                <div id="proposal-accepted-box" class="hidden mt-6 p-6 rounded-2xl bg-gradient-to-r from-blush via-white to-blush border-2 border-roseDeep/40 shadow-inner">
+                    <p class="font-script text-4xl text-roseDeep mb-1">¡Dijiste que SÍ, Treisy Vanessa! ❤️✨</p>
+                    <p class="text-sm text-burgundy/90 font-serif italic mb-3">
+                        El contador de nuestra historia acaba de empezar a correr y nuestra canción ya está sonando.
+                    </p>
+                    <!-- Registro guardado aparte de la fecha y hora exacta del "Sí" -->
+                    <div id="accepted-exact-record-box" class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-white/95 border border-roseDeep/35 text-xs text-burgundy shadow-sm mb-4">
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-roseDeep"></i>
+                        <span>Momento exacto del "Sí": <strong id="accepted-exact-timestamp" class="text-crimson">--</strong></span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                        <button onclick="toggleSongPlayback()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-roseDeep/35 text-crimson text-xs font-semibold hover:bg-blush transition cursor-pointer">
+                            <i id="accepted-music-icon" data-lucide="pause" class="w-4 h-4"></i>
+                            <span id="accepted-music-btn-text">Pausar Canción</span>
+                        </button>
+                        <button onclick="switchPage('historia')" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-roseDeep text-white text-xs font-semibold shadow hover:bg-burgundy transition cursor-pointer">
+                            <span>Ver Nuestra Historia</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         PÁGINA 3: LÍNEA DE TIEMPO DE NUESTRA HISTORIA (EDITABLE)
+    ====================================================================== -->
+    <section id="page-historia" class="page-view hidden relative z-10 pb-14 px-4">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs uppercase tracking-[0.25em] text-crimson font-semibold">Recuerdos Inolvidables</span>
+                <h2 class="font-script text-5xl sm:text-6xl text-burgundy mt-1">Nuestra Historia Juntos</h2>
+                <p class="text-sm sm:text-base text-burgundy/80 max-w-xl mx-auto mt-2">
+                    Cada momento que vivimos merece ser recordado. Podemos editar cada historia, cambiar sus fotos y seguir sumando capítulos por siempre.
+                </p>
+
+                <div class="mt-6">
+                    <button onclick="openMemoryModal()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-burgundy via-crimson to-roseDeep text-white text-sm font-medium shadow-lg hover:shadow-xl hover:scale-105 transition-all">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Agregar Nuevo Capítulo / Recuerdo</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Contenedor de la línea de tiempo -->
+            <div id="timeline-container" class="relative timeline-line space-y-12 py-4">
+                <!-- Las tarjetas de historia se renderizan dinámicamente con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Reproductor flotante discreto en esquina cuando la canción está activa -->
+    <div id="floating-music-pill" class="hidden fixed bottom-5 right-5 z-40 bg-white/95 backdrop-blur-md border border-roseDeep/35 rounded-full px-4 py-2 shadow-xl flex items-center gap-2.5 text-xs">
+        <span class="w-2.5 h-2.5 rounded-full bg-roseDeep animate-ping"></span>
+        <span id="floating-song-title" class="font-medium text-burgundy max-w-[140px] truncate">Nuestra Canción</span>
+        <button onclick="toggleSongPlayback()" id="floating-play-pause-btn" class="p-1.5 rounded-full bg-roseDeep text-white hover:bg-burgundy transition" title="Pausar o Reproducir">
+            <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+        </button>
+    </div>
+
+    <!-- PIE DE PÁGINA ROMÁNTICO -->
+    <footer class="relative z-10 py-10 px-4 text-center border-t border-roseDeep/20 bg-white/60 backdrop-blur-sm mt-8">
+        <p class="font-script text-4xl text-burgundy mb-2">Fran & Treisy Vanessa</p>
+        <p class="text-xs sm:text-sm text-burgundy/75 font-serif italic max-w-md mx-auto">
+            "No importa cuántos capítulos escribamos, mi parte favorita siempre será estar contigo."
+        </p>
+    </footer>
+
+    <!-- =====================================================================
+         MODALES DE EDICIÓN, CANCIÓN Y COMPARTIR
+    ====================================================================== -->
+
+    <!-- MODAL 1: Agregar o Editar Recuerdo / Capítulo -->
+    <div id="memory-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-burgundy/55 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-roseDeep/30 relative my-8">
+            <button onclick="closeMemoryModal()" class="absolute top-5 right-5 text-burgundy/60 hover:text-roseDeep p-1">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <h3 id="memory-modal-title" class="font-script text-4xl text-burgundy mb-1">Nuevo Capítulo</h3>
+            <p class="text-xs text-burgundy/70 mb-5">Guarda una fecha especial, nuestra historia y una foto para recordarlo siempre.</p>
+
+            <form id="memory-form" onsubmit="saveMemory(event)" class="space-y-4">
+                <input type="hidden" id="memory-id">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-burgundy uppercase tracking-wider mb-1">Fecha o Momento</label>
+                        <input type="text" id="memory-date" required placeholder="Ej: 4 de Diciembre, 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-roseDeep/25 focus:border-roseDeep focus:outline-none text-sm bg-cream/60">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-burgundy uppercase tracking-wider mb-1">Etiqueta / Capítulo</label>
+                        <input type="text" id="memory-tag" placeholder="Ej: La Pedida, Primer Viaje..." class="w-full px-3.5 py-2.5 rounded-xl border border-roseDeep/25 focus:border-roseDeep focus:outline-none text-sm bg-cream/60">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-burgundy uppercase tracking-wider mb-1">Título de la historia</label>
+                    <input type="text" id="memory-title" required placeholder="Ej: ¿Quieres ser mi enamorada?" class="w-full px-4 py-2.5 rounded-xl border border-roseDeep/25 focus:border-roseDeep focus:outline-none text-sm bg-cream/60">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-burgundy uppercase tracking-wider mb-1">Relato / Descripción</label>
+                    <textarea id="memory-desc" rows="3" required placeholder="Escribe aquí lo que sentimos y vivimos ese día..." class="w-full px-4 py-2.5 rounded-xl border border-roseDeep/25 focus:border-roseDeep focus:outline-none text-sm bg-cream/60"></textarea>
+                </div>
+
+                <!-- Selector de Fotografía (Archivo local convertido a base64/dataURL o URL) -->
+                <div class="p-4 rounded-2xl bg-blush/60 border border-roseDeep/25 space-y-3">
+                    <label class="block text-xs font-semibold text-burgundy uppercase tracking-wider">Fotografía del recuerdo</label>
+                    
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <label class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-roseDeep/35 text-burgundy text-xs font-medium cursor-pointer hover:bg-roseDeep hover:text-white transition shadow-sm">
+                            <i data-lucide="image-plus" class="w-4 h-4"></i>
+                            <span>Subir foto desde mi dispositivo</span>
+                            <input type="file" accept="image/*" onchange="handleImageUpload(event, 'memory-image-preview', 'memory-image-data')" class="hidden">
+                        </label>
+                    </div>
+
+                    <div>
+                        <input type="url" id="memory-image-url" oninput="previewUrlImage(this.value, 'memory-image-preview', 'memory-image-data')" placeholder="O pega aquí el enlace (URL) de una imagen..." class="w-full px-3 py-2 rounded-xl border border-roseDeep/20 text-xs bg-white focus:outline-none focus:border-roseDeep">
+                    </div>
+
+                    <input type="hidden" id="memory-image-data">
+                    <div class="relative rounded-xl overflow-hidden h-36 bg-white border border-roseDeep/20 flex items-center justify-center">
+                        <img id="memory-image-preview" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80" alt="Vista previa" class="w-full h-full object-cover">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeMemoryModal()" class="px-5 py-2.5 rounded-full text-xs font-medium text-burgundy hover:bg-blush transition">Cancelar</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-full text-xs font-semibold bg-gradient-to-r from-burgundy to-roseDeep text-white shadow-md hover:shadow-lg transition">
+                        Guardar Recuerdo
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Cambiar Foto Principal, Textos o Fecha y Contador -->
+    <div id="generic-edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-burgundy/55 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-roseDeep/30 relative">
+            <button onclick="closeGenericModal()" class="absolute top-5 right-5 text-burgundy/60 hover:text-roseDeep p-1">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <h3 id="generic-modal-title" class="font-script text-4xl text-burgundy mb-4">Editar</h3>
+            <div id="generic-modal-body" class="space-y-4"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Guardar y Compartir Link (Descarga de index.html autocontenido) -->
+    <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-burgundy/55 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-roseDeep/30 relative">
+            <button onclick="closeShareModal()" class="absolute top-5 right-5 text-burgundy/60 hover:text-roseDeep p-1">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-roseDeep">
+                    <i data-lucide="gift" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-script text-4xl text-burgundy leading-none">Compartir con Treisy Vanessa</h3>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-burgundy/80 leading-relaxed mb-4">
+                Todos tus cambios, fechas, estado del contador y fotos se guardan automáticamente. Descarga el archivo <code class="bg-blush px-1.5 py-0.5 rounded text-roseDeep">index.html</code> actualizado para subirlo y compartir el link:
+            </p>
+
+            <ol class="text-xs text-burgundy/85 space-y-2.5 bg-cream p-4 rounded-2xl border border-roseDeep/20 mb-5 list-decimal list-inside">
+                <li>Haz clic en <strong>"Descargar index.html Actualizado"</strong> aquí abajo.</li>
+                <li>Sube ese archivo <code class="bg-white px-1.5 py-0.5 rounded border text-roseDeep">index.html</code> gratis a <strong>Netlify Drop</strong> (<span class="underline">app.netlify.com/drop</span>), Vercel o GitHub Pages.</li>
+                <li>¡Listo! Envíale el enlace a <strong>Treisy Vanessa</strong> con todo ya guardado.</li>
+            </ol>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button onclick="downloadUpdatedHTML()" class="flex-1 py-3 px-5 rounded-full bg-gradient-to-r from-burgundy via-crimson to-roseDeep text-white font-semibold text-xs sm:text-sm shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Descargar index.html Actualizado</span>
+                </button>
+                <button onclick="resetToDefaultData()" class="py-3 px-4 rounded-full bg-white text-burgundy/75 border border-roseDeep/25 hover:text-roseDeep text-xs font-medium transition">
+                    Restaurar Fábrica
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Configurar Canción Romántica para cuando diga "Sí" -->
+    <div id="song-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-burgundy/55 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-roseDeep/30 relative">
+            <button onclick="closeSongModal()" class="absolute top-5 right-5 text-burgundy/60 hover:text-roseDeep p-1">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center text-roseDeep">
+                    <i data-lucide="music" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-script text-4xl text-burgundy leading-none">Nuestra Canción</h3>
+            </div>
+            <p class="text-xs text-burgundy/75 mb-4">
+                Esta canción comenzará a sonar automáticamente en el instante en que Treisy Vanessa presione <strong>"¡Sí, quiero!"</strong>.
+            </p>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-burgundy uppercase mb-1">Nombre de la canción</label>
+                    <input type="text" id="song-title-input" placeholder="Ej: Nuestra Canción Especial ❤️" class="w-full px-3.5 py-2 rounded-xl border border-roseDeep/25 text-sm bg-cream/60 focus:outline-none focus:border-roseDeep">
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-blush/60 border border-roseDeep/25 space-y-2.5">
+                    <label class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-roseDeep text-white text-xs font-semibold cursor-pointer hover:bg-burgundy transition shadow-sm">
+                        <i data-lucide="upload" class="w-4 h-4"></i>
+                        <span>Subir canción (MP3 / M4A / OGG)</span>
+                        <input type="file" accept="audio/*" onchange="handleAudioUpload(event)" class="hidden">
+                    </label>
+                    <p class="text-[11px] text-center text-burgundy/70">o pega el enlace directo (.mp3) de una canción:</p>
+                    <input type="url" id="song-url-input" placeholder="https://.../cancion.mp3" class="w-full px-3 py-2 rounded-xl border border-roseDeep/20 text-xs bg-white focus:outline-none focus:border-roseDeep">
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="previewSongNow()" class="px-3.5 py-2 rounded-full bg-blush text-crimson text-xs font-semibold hover:bg-roseDeep hover:text-white transition flex items-center gap-1">
+                            <i data-lucide="play" class="w-3.5 h-3.5"></i> Probar
+                        </button>
+                        <button type="button" onclick="useBuiltInMelody()" class="px-3 py-2 rounded-full bg-white border border-roseDeep/25 text-burgundy/80 text-xs hover:text-roseDeep transition">
+                            Usar melodía integrada
+                        </button>
+                    </div>
+
+                    <button type="button" onclick="saveSongSettings()" class="px-5 py-2 rounded-full bg-gradient-to-r from-burgundy to-roseDeep text-white text-xs font-semibold shadow">
+                        Guardar Canción
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LÓGICA JAVASCRIPT (Navegación Carrete, Canción al "Sí", Cascada Canvas Roja)
+    ====================================================================== -->
+    <script>
+        // Obtener fecha y hora actual en formato local para usarla por defecto
+        function getTodayLocalISO() {
+            const now = new Date();
+            const pad = n => String(n).padStart(2, "0");
+            return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        }
+
+        function formatTodaySpanish(dateObj = new Date()) {
+            const meses = [
+                "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+            ];
+            return `${dateObj.getDate()} de ${meses[dateObj.getMonth()]}, ${dateObj.getFullYear()}`;
+        }
+
+        const TODAY_ISO = getTodayLocalISO();
+        const TODAY_LABEL = formatTodaySpanish();
+
+        // Estado inicial incrustado (se sobrescribe automáticamente al descargar el HTML actualizado)
+        const DEFAULT_STATE = /*__INITIAL_DATA_START__*/{
+            secretCode: "luna68",
+            subtitle: '"Cada día a tu lado es una página nueva que quiero seguir escribiendo contigo por siempre, mi querida Treisy Vanessa."',
+            startDateISO: TODAY_ISO,
+            customStartDateSet: false,
+            startDateLabel: TODAY_LABEL,
+            proposalAccepted: false,
+            acceptedAtISO: null,
+            acceptedExactRecord: null,
+            songTitle: "Melodía Romántica Integrada ❤️",
+            songDataUrl: "",
+            coverPhoto: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=900&q=80",
+            proposalLetter: "Treisy Vanessa, desde que llegaste a mi vida iluminaste mis días con tu sonrisa y tu forma tan especial de ser. Hoy y siempre quiero volver a hacerte la pregunta que cambió mi mundo: ¿Me harías el hombre más feliz aceptando caminar de mi mano en esta hermosa historia?",
+            memories: [
+                {
+                    id: "mem-1",
+                    date: TODAY_LABEL,
+                    tag: "Capítulo 1 • El Gran Sí",
+                    title: "¿Quieres ser mi enamorada?",
+                    description: "El día más especial en el que nuestros caminos se unieron oficialmente. Con nervios, ilusión y el corazón latiendo a mil, comenzamos esta hermosa aventura juntos.",
+                    image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    id: "mem-2",
+                    date: "Nuestra Primera Salida",
+                    tag: "Capítulo 2",
+                    title: "Risas interminables y miradas cómplices",
+                    description: "Ese momento en el que nos dimos cuenta de que el tiempo vuela cuando estamos juntos. Cada palabra y cada sonrisa tuya confirmaron que eres mi persona favorita.",
+                    image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    id: "mem-3",
+                    date: "Hoy y Siempre",
+                    tag: "Capítulo 3 • Próximo Recuerdo",
+                    title: "Lo que aún nos falta por vivir...",
+                    description: "Este espacio espera nuestras próximas fotos, viajes, locuras y sueños cumplidos. ¡Haz clic en 'Editar' para ir agregando cada nuevo recuerdo!",
+                    image: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=900&q=80"
+                }
+            ]
+        }/*__INITIAL_DATA_END__*/;
+
+        const STORAGE_KEY = "fran_vanessa_love_story_v5";
+        const UNLOCK_SESSION_KEY = "fran_vanessa_unlocked_session";
+        let appState = loadAppState();
+        let isEditMode = false;
+        let noDodgeCount = 0;
+        let currentPage = "presentacion";
+        let synthPlaying = false;
+        let synthTimer = null;
+        let audioCtx = null;
+        let usingCustomAudio = false;
+
+        // =================================================================
+        // PANTALLA DE BIENVENIDA CON CLAVE SECRETA
+        // =================================================================
+        function initSecretLockScreen() {
+            const lockScreen = document.getElementById("secret-lock-screen");
+            if (!lockScreen) return;
+            const expectedCode = (appState.secretCode || "luna68").trim();
+            if (!expectedCode || sessionStorage.getItem(UNLOCK_SESSION_KEY) === expectedCode) {
+                lockScreen.classList.add("hidden");
+            }
+        }
+
+        function toggleSecretInputVisibility() {
+            const input = document.getElementById("secret-code-input");
+            const icon = document.getElementById("secret-eye-icon");
+            if (!input) return;
+            const isPassword = input.type === "password";
+            input.type = isPassword ? "text" : "password";
+            if (icon) {
+                icon.setAttribute("data-lucide", isPassword ? "eye-off" : "eye");
+                lucide.createIcons();
+            }
+        }
+
+        function unlockWithSecretCode(e) {
+            e.preventDefault();
+            const input = document.getElementById("secret-code-input");
+            const errorMsg = document.getElementById("secret-error-msg");
+            const lockScreen = document.getElementById("secret-lock-screen");
+            if (!input || !lockScreen) return;
+
+            const entered = input.value.trim().toLowerCase();
+            const expected = (appState.secretCode || "luna68").trim().toLowerCase();
+
+            if (entered === expected) {
+                sessionStorage.setItem(UNLOCK_SESSION_KEY, (appState.secretCode || "luna68").trim());
+                if (errorMsg) errorMsg.classList.add("hidden");
+                lockScreen.classList.add("opacity-0", "pointer-events-none");
+                setTimeout(() => lockScreen.classList.add("hidden"), 650);
+                showToast("¡Bienvenida a nuestra historia, Treisy Vanessa! ❤️");
+            } else {
+                if (errorMsg) errorMsg.classList.remove("hidden");
+                input.classList.add("border-roseDeep");
+                input.focus();
+                input.select();
+            }
+        }
+
+        function openSecretCodeModal() {
+            const modal = document.getElementById("generic-edit-modal");
+            document.getElementById("generic-modal-title").textContent = "Clave Secreta de Entrada";
+            document.getElementById("generic-modal-body").innerHTML = `
+                <div class="space-y-4">
+                    <p class="text-xs text-burgundy/80 leading-relaxed">
+                        Esta clave se pedirá al abrir el enlace para que solo <strong>Treisy Vanessa</strong> pueda entrar.
+                    </p>
+                    <div>
+                        <label class="block text-xs font-semibold text-burgundy uppercase mb-1">Clave secreta actual</label>
+                        <input type="text" id="edit-secret-code-input" value="${escapeHtml(appState.secretCode || "luna68")}" placeholder="Ej: luna68" class="w-full px-3.5 py-2.5 rounded-xl border border-roseDeep/30 text-sm bg-cream/60 focus:outline-none focus:border-roseDeep">
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeGenericModal()" class="px-4 py-2 rounded-full text-xs text-burgundy">Cancelar</button>
+                        <button type="button" onclick="saveSecretCodeSetting()" class="px-5 py-2 rounded-full bg-gradient-to-r from-burgundy to-roseDeep text-white text-xs font-semibold shadow">Guardar Clave</button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function saveSecretCodeSetting() {
+            const val = document.getElementById("edit-secret-code-input").value.trim();
+            if (!val) {
+                showToast("Escribe una clave secreta válida");
+                return;
+            }
+            appState.secretCode = val;
+            sessionStorage.setItem(UNLOCK_SESSION_KEY, val);
+            persistState();
+            closeGenericModal();
+            showToast(`Clave secreta actualizada a "${val}" 🔐`);
+        }
+
+        // =================================================================
+        // NAVEGACIÓN ENTRE PÁGINAS SEPARADAS DESDE EL MENÚ EN CARRETE
+        // =================================================================
+        function switchPage(pageId) {
+            currentPage = pageId;
+            const pages = ["presentacion", "momento-si", "historia"];
+
+            pages.forEach(id => {
+                const section = document.getElementById(`page-${id}`);
+                const card = document.getElementById(`nav-card-${id}`);
+                if (section) {
+                    if (id === pageId) {
+                        section.classList.remove("hidden");
+                    } else {
+                        section.classList.add("hidden");
+                    }
+                }
+                if (card) {
+                    if (id === pageId) {
+                        card.classList.remove("bg-white/80", "border-roseDeep/20");
+                        card.classList.add("bg-white/95", "border-roseDeep", "shadow-lg", "scale-[1.02]");
+                        card.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+                    } else {
+                        card.classList.add("bg-white/80", "border-roseDeep/20");
+                        card.classList.remove("bg-white/95", "border-roseDeep", "shadow-lg", "scale-[1.02]");
+                    }
+                }
+            });
+
+            observeRevealElements();
+            lucide.createIcons();
+        }
+
+        function scrollCarousel(dir) {
+            const carousel = document.getElementById("menu-carousel");
+            if (carousel) {
+                carousel.scrollBy({ left: dir * 240, behavior: "smooth" });
+            }
+        }
+
+        // =================================================================
+        // GESTIÓN DE CANCIÓN ROMÁNTICA (MP3 / URL / MELODÍA INTEGRADA)
+        // =================================================================
+        function openSongModal() {
+            const modal = document.getElementById("song-modal");
+            document.getElementById("song-title-input").value = appState.songTitle || "Nuestra Canción ❤️";
+            document.getElementById("song-url-input").value = (appState.songDataUrl && appState.songDataUrl.startsWith("http")) ? appState.songDataUrl : "";
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closeSongModal() {
+            const modal = document.getElementById("song-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function handleAudioUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                appState.songDataUrl = e.target.result;
+                const cleanName = file.name.replace(/\.[^/.]+$/, "");
+                document.getElementById("song-title-input").value = cleanName;
+                document.getElementById("song-url-input").value = "";
+                showToast(`Canción "${cleanName}" cargada 🎵`);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function useBuiltInMelody() {
+            appState.songDataUrl = "";
+            document.getElementById("song-url-input").value = "";
+            document.getElementById("song-title-input").value = "Melodía Romántica Integrada ❤️";
+            showToast("Melodía romántica integrada seleccionada");
+        }
+
+        function saveSongSettings() {
+            const titleVal = document.getElementById("song-title-input").value.trim();
+            const urlVal = document.getElementById("song-url-input").value.trim();
+
+            if (urlVal) {
+                appState.songDataUrl = urlVal;
+            }
+            appState.songTitle = titleVal || (appState.songDataUrl ? "Nuestra Canción ❤️" : "Melodía Romántica Integrada ❤️");
+
+            persistState();
+            updateSongLabels();
+            closeSongModal();
+            showToast("Canción guardada para el momento del 'Sí' 🎶");
+        }
+
+        function updateSongLabels() {
+            const title = appState.songTitle || "Melodía Romántica Integrada ❤️";
+            const navLabel = document.getElementById("nav-song-label");
+            const propLabel = document.getElementById("proposal-song-name");
+            const floatTitle = document.getElementById("floating-song-title");
+            if (navLabel) navLabel.textContent = title;
+            if (propLabel) propLabel.textContent = title;
+            if (floatTitle) floatTitle.textContent = title;
+        }
+
+        function previewSongNow() {
+            const urlVal = document.getElementById("song-url-input").value.trim();
+            const titleVal = document.getElementById("song-title-input").value.trim();
+            if (urlVal) {
+                appState.songDataUrl = urlVal;
+                if (!titleVal) appState.songTitle = "Nuestra Canción ❤️";
+            } else if (titleVal) {
+                appState.songTitle = titleVal;
+            }
+            playLoveSong();
+            showToast("Reproduciendo vista previa 🎵");
+        }
+
+        function isSongCurrentlyPlaying() {
+            const player = document.getElementById("love-song-player");
+            if (usingCustomAudio && player && appState.songDataUrl) {
+                return !player.paused && !player.ended;
+            }
+            return synthPlaying;
+        }
+
+        function playLoveSong() {
+            const player = document.getElementById("love-song-player");
+            const pill = document.getElementById("floating-music-pill");
+            updateSongLabels();
+
+            // Detener cualquier reproducción previa para evitar duplicados o choques
+            if (player) {
+                player.pause();
+                player.onerror = null;
+            }
+            stopBuiltInMelody();
+
+            if (appState.songDataUrl && appState.songDataUrl.trim() !== "") {
+                usingCustomAudio = true;
+                player.src = appState.songDataUrl.trim();
+                player.load();
+
+                player.onerror = () => {
+                    usingCustomAudio = false;
+                    startBuiltInMelody();
+                    if (pill) pill.classList.remove("hidden");
+                    updateMusicButtonsUI(true);
+                    showToast("No se pudo cargar el enlace; reproduciendo melodía romántica suave 🎵");
+                };
+
+                player.play().then(() => {
+                    if (pill) pill.classList.remove("hidden");
+                    updateMusicButtonsUI(true);
+                }).catch(() => {
+                    usingCustomAudio = false;
+                    startBuiltInMelody();
+                    if (pill) pill.classList.remove("hidden");
+                    updateMusicButtonsUI(true);
+                });
+            } else {
+                usingCustomAudio = false;
+                startBuiltInMelody();
+                if (pill) pill.classList.remove("hidden");
+                updateMusicButtonsUI(true);
+            }
+        }
+
+        function toggleSongPlayback() {
+            const player = document.getElementById("love-song-player");
+            const pill = document.getElementById("floating-music-pill");
+
+            if (usingCustomAudio && player && appState.songDataUrl) {
+                if (player.paused) {
+                    stopBuiltInMelody();
+                    player.play().then(() => {
+                        if (pill) pill.classList.remove("hidden");
+                        updateMusicButtonsUI(true);
+                        showToast("Canción reanudada 🎵");
+                    }).catch(() => {
+                        usingCustomAudio = false;
+                        startBuiltInMelody();
+                        updateMusicButtonsUI(true);
+                    });
+                } else {
+                    player.pause();
+                    updateMusicButtonsUI(false);
+                    showToast("Canción pausada ⏸️");
+                }
+            } else {
+                if (synthPlaying) {
+                    stopBuiltInMelody();
+                    updateMusicButtonsUI(false);
+                    showToast("Canción pausada ⏸️");
+                } else {
+                    if (appState.songDataUrl) {
+                        playLoveSong();
+                    } else {
+                        startBuiltInMelody();
+                        if (pill) pill.classList.remove("hidden");
+                        updateMusicButtonsUI(true);
+                        showToast("Canción reanudada 🎵");
+                    }
+                }
+            }
+        }
+
+        function updateMusicButtonsUI(isPlaying) {
+            const btn = document.getElementById("floating-play-pause-btn");
+            if (btn) {
+                btn.innerHTML = `<i data-lucide="${isPlaying ? "pause" : "play"}" class="w-3.5 h-3.5"></i>`;
+            }
+            const acceptedText = document.getElementById("accepted-music-btn-text");
+            if (acceptedText) {
+                acceptedText.textContent = isPlaying ? "Pausar Canción" : "Reproducir Canción";
+            }
+            const acceptedIcon = document.getElementById("accepted-music-icon");
+            if (acceptedIcon) {
+                acceptedIcon.setAttribute("data-lucide", isPlaying ? "pause" : "volume-2");
+            }
+            lucide.createIcons();
+        }
+
+        // Melodía romántica suave y cálida (acordes de piano/pad sin estridencias)
+        function startBuiltInMelody() {
+            if (synthPlaying) return;
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            if (!audioCtx) audioCtx = new AudioContextClass();
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume().catch(() => {});
+            }
+
+            synthPlaying = true;
+            // Progresión romántica suave: Cmaj7 -> Am7 -> Fmaj7 -> G6 (frecuencias en Hz)
+            const progression = [
+                [261.63, 329.63, 392.00, 493.88],
+                [220.00, 261.63, 329.63, 392.00],
+                [174.61, 220.00, 261.63, 349.23],
+                [196.00, 246.94, 293.66, 392.00]
+            ];
+            let chordIndex = 0;
+            let arpeggioStep = 0;
+
+            function playSoftTone(freq, durationSec, peakGain, delaySec = 0) {
+                if (!synthPlaying || !audioCtx) return;
+                const startTime = audioCtx.currentTime + delaySec;
+                const osc = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const gain = audioCtx.createGain();
+
+                osc.type = "triangle";
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                // Filtro paso-bajo suave para evitar cualquier brillo áspero o metálico
+                filter.type = "lowpass";
+                filter.frequency.setValueAtTime(950, startTime);
+
+                gain.gain.setValueAtTime(0.0001, startTime);
+                gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.14);
+                gain.gain.exponentialRampToValueAtTime(0.0001, startTime + durationSec);
+
+                osc.connect(filter);
+                filter.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + durationSec + 0.04);
+            }
+
+            function playBar() {
+                if (!synthPlaying) return;
+                const chord = progression[chordIndex % progression.length];
+                // Acorde de fondo suave
+                playSoftTone(chord[0] * 0.5, 2.2, 0.032, 0);
+                playSoftTone(chord[1], 2.1, 0.018, 0.05);
+
+                // Arpegio delicado en tres tiempos dentro del compás
+                const note1 = chord[arpeggioStep % chord.length];
+                const note2 = chord[(arpeggioStep + 2) % chord.length];
+                playSoftTone(note1, 0.95, 0.04, 0.1);
+                playSoftTone(note2, 0.9, 0.032, 0.75);
+
+                arpeggioStep++;
+                if (arpeggioStep % 2 === 0) {
+                    chordIndex++;
+                }
+
+                synthTimer = setTimeout(playBar, 1450);
+            }
+
+            playBar();
+        }
+
+        function stopBuiltInMelody() {
+            synthPlaying = false;
+            if (synthTimer) {
+                clearTimeout(synthTimer);
+                synthTimer = null;
+            }
+        }
+
+        // Cargar estado desde localStorage o usar el estado incrustado
+        function loadAppState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    return Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(saved));
+                }
+            } catch (e) {
+                console.warn("No se pudo leer localStorage:", e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+
+        // Guardar estado en localStorage
+        function persistState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                showToast("Aviso: Espacio lleno en navegador. Descarga tu index.html para asegurar tus fotos.");
+            }
+        }
+
+        // Mostrar notificación elegante
+        function showToast(msg) {
+            const toast = document.getElementById("toast-notification");
+            document.getElementById("toast-message").textContent = msg;
+            toast.classList.remove("translate-y-24", "opacity-0");
+            setTimeout(() => {
+                toast.classList.add("translate-y-24", "opacity-0");
+            }, 3400);
+        }
+
+        // Renderizar toda la página con los datos actuales
+        function renderAll() {
+            document.getElementById("hero-subtitle").textContent = appState.subtitle;
+            document.getElementById("display-start-date").textContent = appState.startDateLabel || formatDateLabel(appState.startDateISO);
+            document.getElementById("cover-photo").src = appState.coverPhoto;
+            document.getElementById("proposal-letter").textContent = appState.proposalLetter;
+
+            updateSongLabels();
+            syncProposalUI();
+            renderTimeline();
+            updateEditVisibility();
+            updateCountdown();
+            lucide.createIcons();
+            observeRevealElements();
+        }
+
+        function syncProposalUI() {
+            const box = document.getElementById("proposal-accepted-box");
+            const exactStampEl = document.getElementById("accepted-exact-timestamp");
+            const noBtn = document.getElementById("btn-no");
+            const noWrapper = document.getElementById("btn-no-wrapper");
+            const sweetBubble = document.getElementById("no-sweet-bubble");
+            const yesBtn = document.getElementById("btn-yes");
+            const lockedBanner = document.getElementById("timer-locked-banner");
+            const activeBadge = document.getElementById("timer-active-badge");
+
+            if (appState.proposalAccepted) {
+                if (box) box.classList.remove("hidden");
+                if (exactStampEl) {
+                    exactStampEl.textContent = appState.acceptedExactRecord || formatExactTimestamp(appState.acceptedAtISO ? new Date(appState.acceptedAtISO) : new Date());
+                }
+                if (noBtn) noBtn.style.display = "none";
+                if (noWrapper) noWrapper.style.display = "none";
+                if (yesBtn) yesBtn.style.transform = "";
+                if (lockedBanner) lockedBanner.classList.add("hidden");
+                if (activeBadge) {
+                    activeBadge.classList.remove("hidden");
+                    activeBadge.classList.add("inline-flex");
+                }
+            } else {
+                if (box) box.classList.add("hidden");
+                if (noWrapper) {
+                    noWrapper.style.display = "";
+                    noWrapper.style.transform = "";
+                }
+                if (sweetBubble) sweetBubble.classList.add("hidden");
+                if (yesBtn) yesBtn.style.transform = "";
+                if (noBtn) {
+                    noBtn.style.display = "";
+                    noBtn.style.transform = "";
+                    noBtn.textContent = "Déjame pensarlo...";
+                }
+                if (lockedBanner) lockedBanner.classList.remove("hidden");
+                if (activeBadge) {
+                    activeBadge.classList.add("hidden");
+                    activeBadge.classList.remove("inline-flex");
+                }
+            }
+        }
+
+        // Renderizar la línea de tiempo
+        function renderTimeline() {
+            const container = document.getElementById("timeline-container");
+            container.innerHTML = "";
+
+            if (!appState.memories || appState.memories.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 glass-card rounded-3xl max-w-md mx-auto p-6">
+                        <p class="font-serif italic text-burgundy/80 mb-4">Aún no hay capítulos agregados. ¡Empiecen a escribir su historia!</p>
+                        <button onclick="openMemoryModal()" class="px-5 py-2.5 rounded-full bg-roseDeep text-white text-xs font-semibold">Crear Primer Recuerdo</button>
+                    </div>
+                `;
+                return;
+            }
+
+            appState.memories.forEach((mem, index) => {
+                const isEven = index % 2 === 0;
+                const item = document.createElement("div");
+                item.className = `relative flex flex-col md:flex-row items-center justify-between gap-6 md:gap-0 reveal ${isEven ? "" : "md:flex-row-reverse"}`;
+
+                item.innerHTML = `
+                    <!-- Punto central de corazón rojo en la línea -->
+                    <div class="absolute left-6 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white border-2 border-roseDeep shadow-md flex items-center justify-center z-10">
+                        <i data-lucide="heart" class="w-4 h-4 text-roseDeep fill-roseDeep"></i>
+                    </div>
+
+                    <!-- Tarjeta del Recuerdo -->
+                    <div class="w-full pl-14 md:pl-0 md:w-[45%]">
+                        <div class="glass-card rounded-3xl overflow-hidden group hover:shadow-2xl transition-all duration-500">
+                            <div class="relative aspect-[16/10] overflow-hidden bg-blush">
+                                <img src="${mem.image}" alt="${escapeHtml(mem.title)}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/800x500/FFE0E6/590D22?text=Recuerdo+Especial'">
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-semibold text-crimson shadow-sm border border-roseDeep/25">
+                                    ${escapeHtml(mem.tag || "Recuerdo")}
+                                </span>
+
+                                <!-- Botón directo siempre accesible para cambiar la foto de este recuerdo -->
+                                <button onclick="openQuickMemoryPhotoModal('${mem.id}')" title="Cambiar foto de este recuerdo" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-roseDeep/95 hover:bg-burgundy text-white text-[11px] font-medium shadow-md flex items-center gap-1.5 backdrop-blur-sm transition hover:scale-105">
+                                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                    <span>Cambiar Foto</span>
+                                </button>
+
+                                <!-- Controles de edición de cada tarjeta -->
+                                <div class="edit-only ${isEditMode ? "" : "hidden"} absolute top-3 right-3 flex items-center gap-1.5">
+                                    <button onclick="moveMemory(${index}, -1)" title="Subir" class="p-2 rounded-full bg-white/95 text-burgundy hover:bg-burgundy hover:text-white shadow transition ${index === 0 ? "opacity-40 pointer-events-none" : ""}">
+                                        <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <button onclick="moveMemory(${index}, 1)" title="Bajar" class="p-2 rounded-full bg-white/95 text-burgundy hover:bg-burgundy hover:text-white shadow transition ${index === appState.memories.length - 1 ? "opacity-40 pointer-events-none" : ""}">
+                                        <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <button onclick="openMemoryModal('${mem.id}')" title="Editar recuerdo y foto" class="p-2 rounded-full bg-roseDeep text-white hover:bg-burgundy shadow transition">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <button onclick="deleteMemory('${mem.id}')" title="Eliminar" class="p-2 rounded-full bg-white/95 text-roseDeep hover:bg-roseDeep hover:text-white shadow transition">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <div class="flex items-center gap-1.5 text-xs text-roseDeep font-medium mb-1.5">
+                                    <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i>
+                                    <span>${escapeHtml(mem.date)}</span>
+                                </div>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold text-burgundy mb-2">
+                                    ${escapeHtml(mem.title)}
+                                </h3>
+                                <p class="text-sm text-burgundy/85 leading-relaxed">
+                                    ${escapeHtml(mem.description)}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Espacio opuesto en escritorio para balance visual -->
+                    <div class="hidden md:block md:w-[45%] text-center ${isEven ? "text-left pl-8" : "text-right pr-8"}">
+                        <span class="font-script text-3xl text-crimson/45 select-none">${escapeHtml(mem.date)}</span>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // Alternar Modo Edición
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            document.body.classList.toggle("edit-mode-active", isEditMode);
+
+            const toolbar = document.getElementById("edit-toolbar");
+            const btnText = document.getElementById("edit-btn-text");
+            const btn = document.getElementById("toggle-edit-btn");
+
+            if (isEditMode) {
+                toolbar.classList.remove("hidden");
+                btnText.textContent = "Listo (Ver Página)";
+                btn.classList.add("bg-roseDeep", "text-white");
+                btn.classList.remove("bg-white", "text-burgundy");
+                showToast("Modo edición activado ✨");
+            } else {
+                toolbar.classList.add("hidden");
+                btnText.textContent = "Editar Historia";
+                btn.classList.remove("bg-roseDeep", "text-white");
+                btn.classList.add("bg-white", "text-burgundy");
+                showToast("Cambios guardados ❤️");
+            }
+
+            updateEditVisibility();
+        }
+
+        function updateEditVisibility() {
+            document.querySelectorAll(".edit-only").forEach(el => {
+                if (isEditMode) {
+                    el.classList.remove("hidden");
+                } else {
+                    el.classList.add("hidden");
+                }
+            });
+        }
+
+        // =================================================================
+        // INTERACCIÓN ESPECIAL: "¿QUIERES SER MI ENAMORADA?" + ACTIVACIÓN DE CONTADOR
+        // =================================================================
+        function dodgeNoButton(e) {
+            if (e) e.preventDefault();
+            const wrapper = document.getElementById("btn-no-wrapper");
+            const btn = document.getElementById("btn-no");
+            const bubble = document.getElementById("no-sweet-bubble");
+            const yesBtn = document.getElementById("btn-yes");
+            const container = document.getElementById("proposal-interaction");
+            if (!wrapper || !btn) return;
+
+            const sweetPhrases = [
+                { btn: "¿Segura, Treisy? 🥺", tip: "¡Piénsalo con el corazón! ❤️" },
+                { btn: "¡Ups, me escapé! 🙈", tip: "¡Este botón no deja decir que no! 🌹" },
+                { btn: "Mira el botón rojo 👉", tip: "¡El '¡Sí, quiero!' te está esperando! ✨" },
+                { btn: "¡Di que sí, mi amor! 💖", tip: "Prometo hacerte muy feliz 🥰" },
+                { btn: "Error 404: 'No' no existe 😘", tip: "¡Somos el uno para el otro! 💘" },
+                { btn: "¡Atrápame si puedes! 🦋", tip: "¡Sabes que quieres decir que sí! 💞" },
+                { btn: "Botón bloqueado por Cupido 🏹", tip: "¡Solo acepta el botón de '¡Sí, quiero!' ❤️" }
+            ];
+
+            const current = sweetPhrases[noDodgeCount % sweetPhrases.length];
+
+            // Calcular desplazamiento seguro dentro de los límites de la tarjeta/pantalla
+            const maxOffsetX = container ? Math.min(130, Math.max(45, (container.clientWidth - wrapper.offsetWidth) / 2)) : 90;
+            const maxOffsetY = 48;
+
+            // Asegurar que siempre salte a una posición distinta a la anterior
+            const dirX = noDodgeCount % 2 === 0 ? 1 : -1;
+            const dirY = Math.random() > 0.5 ? 1 : -1;
+            const randomX = dirX * (35 + Math.random() * (maxOffsetX - 35));
+            const randomY = dirY * (14 + Math.random() * (maxOffsetY - 14));
+
+            wrapper.style.transform = `translate(${Math.round(randomX)}px, ${Math.round(randomY)}px)`;
+            btn.textContent = current.btn;
+
+            if (bubble) {
+                bubble.textContent = current.tip;
+                bubble.classList.remove("hidden");
+            }
+
+            // Hacer crecer suavemente el botón "¡Sí, quiero!" con cada intento (hasta 1.28x)
+            if (yesBtn) {
+                const scale = Math.min(1.28, 1 + (noDodgeCount + 1) * 0.035);
+                yesBtn.style.transform = `scale(${scale.toFixed(2)})`;
+            }
+
+            noDodgeCount++;
+        }
+
+        function acceptProposal() {
+            appState.proposalAccepted = true;
+            const exactNow = new Date();
+            const nowLocal = toDatetimeLocalValue(exactNow.toISOString());
+            appState.acceptedAtISO = exactNow.toISOString();
+            appState.acceptedExactRecord = formatExactTimestamp(exactNow);
+
+            // Si no se había personalizado manualmente una fecha anterior, guarda la fecha y hora exacta de este momento
+            if (!appState.customStartDateSet) {
+                appState.startDateISO = nowLocal;
+                appState.startDateLabel = formatDateLabel(nowLocal);
+            }
+
+            persistState();
+            renderAll();
+            playLoveSong();
+            triggerYesCascadeBurst();
+            boostCascadeTemporarily();
+            showToast(`¡Dijo que SÍ! Guardado: ${appState.acceptedExactRecord} ❤️`);
+
+            if (typeof confetti === "function") {
+                const colors = ['#D90429', '#FF2A55', '#A4133C', '#E5B84B', '#FFF0F3'];
+                confetti({
+                    particleCount: 120,
+                    spread: 85,
+                    origin: { y: 0.6 },
+                    colors: colors
+                });
+                setTimeout(() => {
+                    confetti({
+                        particleCount: 75,
+                        angle: 60,
+                        spread: 60,
+                        origin: { x: 0 },
+                        colors: colors
+                    });
+                    confetti({
+                        particleCount: 75,
+                        angle: 120,
+                        spread: 60,
+                        origin: { x: 1 },
+                        colors: colors
+                    });
+                }, 280);
+            }
+        }
+
+        // Reiniciar estado del "Sí" para probar la sorpresa o volver a vivir el momento
+        function resetProposalState() {
+            appState.proposalAccepted = false;
+            appState.acceptedAtISO = null;
+            appState.acceptedExactRecord = null;
+            appState.customStartDateSet = false;
+            noDodgeCount = 0;
+            usingCustomAudio = false;
+            const player = document.getElementById("love-song-player");
+            if (player) {
+                player.pause();
+                player.currentTime = 0;
+            }
+            stopBuiltInMelody();
+            updateMusicButtonsUI(false);
+            const pill = document.getElementById("floating-music-pill");
+            if (pill) pill.classList.add("hidden");
+            persistState();
+            renderAll();
+            showToast("Estado del 'Sí' reiniciado. Listo para vivir la sorpresa ❤️");
+        }
+
+        function formatExactTimestamp(dateObj) {
+            if (!dateObj || isNaN(dateObj.getTime())) return "--";
+            const pad = n => String(n).padStart(2, "0");
+            const datePart = formatDateLabel(dateObj.toISOString());
+            const timePart = `${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}:${pad(dateObj.getSeconds())}`;
+            return `${datePart} a las ${timePart}`;
+        }
+
+        // Cascada extra intensa de corazones rojos y pétalos al aceptar
+        function triggerYesCascadeBurst() {
+            const symbols = ["❤️", "🌹", "❣️", "💖", "🌺", "✨"];
+            for (let i = 0; i < 45; i++) {
+                setTimeout(() => {
+                    const el = document.createElement("div");
+                    el.className = "burst-heart";
+                    el.textContent = symbols[i % symbols.length];
+                    el.style.left = Math.random() * 100 + "vw";
+                    el.style.fontSize = (Math.random() * 18 + 18) + "px";
+                    el.style.animationDuration = (Math.random() * 2.2 + 2.2) + "s";
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 4600);
+                }, i * 45);
+            }
+        }
+
+        // =================================================================
+        // EDICIÓN LIBRE DE FECHA Y HORA DEL CONTADOR
+        // =================================================================
+        function openDateTimerModal() {
+            const modal = document.getElementById("generic-edit-modal");
+            document.getElementById("generic-modal-title").textContent = "Fecha y Contador";
+            const dtValue = toDatetimeLocalValue(appState.startDateISO);
+
+            document.getElementById("generic-modal-body").innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-burgundy uppercase mb-1">Fecha y hora de inicio</label>
+                        <input type="datetime-local" id="modal-start-datetime" value="${dtValue}" class="w-full px-3 py-2.5 rounded-xl border border-roseDeep/30 text-sm bg-cream/60 focus:outline-none focus:border-roseDeep">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-burgundy uppercase mb-1">Texto visible en portada / carta</label>
+                        <input type="text" id="modal-start-label" value="${escapeHtml(appState.startDateLabel)}" placeholder="Ej: 4 de Diciembre, 2026" class="w-full px-3 py-2.5 rounded-xl border border-roseDeep/30 text-sm bg-cream/60 focus:outline-none focus:border-roseDeep">
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-blush/70 border border-roseDeep/20 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-semibold text-burgundy">Contador activo ("Sí" aceptado)</p>
+                            <p class="text-[11px] text-burgundy/75">Desmarca para dejarlo en espera hasta el "¡Sí, quiero!".</p>
+                        </div>
+                        <input type="checkbox" id="modal-proposal-accepted" ${appState.proposalAccepted ? "checked" : ""} class="w-5 h-5 accent-roseDeep cursor-pointer">
+                    </div>
+                    <div class="flex flex-wrap justify-between items-center gap-2 pt-2">
+                        <button type="button" onclick="setStartToNow()" class="px-3.5 py-2 rounded-full text-xs font-medium bg-blush text-crimson hover:bg-roseDeep hover:text-white transition">
+                            Usar fecha/hora actual
+                        </button>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="closeGenericModal()" class="px-4 py-2 rounded-full text-xs text-burgundy">Cancelar</button>
+                            <button type="button" onclick="saveDateTimerSettings()" class="px-5 py-2 rounded-full bg-gradient-to-r from-burgundy to-roseDeep text-white text-xs font-semibold shadow">
+                                Guardar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function setStartToNow() {
+            const nowLocal = toDatetimeLocalValue(new Date().toISOString());
+            const input = document.getElementById("modal-start-datetime");
+            if (input) input.value = nowLocal;
+            const labelInput = document.getElementById("modal-start-label");
+            if (labelInput) labelInput.value = formatDateLabel(nowLocal);
+        }
+
+        function saveDateTimerSettings() {
+            const dtVal = document.getElementById("modal-start-datetime").value;
+            const labelVal = document.getElementById("modal-start-label").value.trim();
+            const acceptedChecked = document.getElementById("modal-proposal-accepted").checked;
+
+            if (dtVal) {
+                appState.startDateISO = dtVal;
+                appState.startDateLabel = labelVal || formatDateLabel(dtVal);
+                appState.customStartDateSet = true;
+            }
+            appState.proposalAccepted = acceptedChecked;
+            if (acceptedChecked && !appState.acceptedAtISO) {
+                const now = new Date();
+                appState.acceptedAtISO = now.toISOString();
+                appState.acceptedExactRecord = formatExactTimestamp(now);
+            } else if (!acceptedChecked) {
+                appState.acceptedAtISO = null;
+                appState.acceptedExactRecord = null;
+            }
+
+            persistState();
+            renderAll();
+            closeGenericModal();
+            showToast("Fecha y contador actualizados ❤️");
+        }
+
+        function toDatetimeLocalValue(isoStr) {
+            if (!isoStr) return getTodayLocalISO();
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return isoStr.slice(0, 16);
+            const pad = n => String(n).padStart(2, "0");
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+
+        function formatDateLabel(isoStr) {
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return isoStr;
+            const meses = [
+                "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+                "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+            ];
+            return `${d.getDate()} de ${meses[d.getMonth()]}, ${d.getFullYear()}`;
+        }
+
+        // =================================================================
+        // GESTIÓN DE RECUERDOS Y FOTOS EDITABLES (CON COMPRESIÓN AUTOMÁTICA)
+        // =================================================================
+        function openMemoryModal(memoryId = null) {
+            const modal = document.getElementById("memory-modal");
+            const form = document.getElementById("memory-form");
+            form.reset();
+
+            if (memoryId) {
+                const mem = appState.memories.find(m => m.id === memoryId);
+                if (!mem) return;
+                document.getElementById("memory-modal-title").textContent = "Editar Recuerdo";
+                document.getElementById("memory-id").value = mem.id;
+                document.getElementById("memory-date").value = mem.date;
+                document.getElementById("memory-tag").value = mem.tag || "";
+                document.getElementById("memory-title").value = mem.title;
+                document.getElementById("memory-desc").value = mem.description;
+                document.getElementById("memory-image-data").value = mem.image;
+                document.getElementById("memory-image-preview").src = mem.image;
+                if (mem.image.startsWith("http")) {
+                    document.getElementById("memory-image-url").value = mem.image;
+                }
+            } else {
+                document.getElementById("memory-modal-title").textContent = "Agregar Nuevo Capítulo";
+                document.getElementById("memory-id").value = "";
+                const defaultImg = "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80";
+                document.getElementById("memory-image-data").value = defaultImg;
+                document.getElementById("memory-image-preview").src = defaultImg;
+            }
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closeMemoryModal() {
+            const modal = document.getElementById("memory-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function saveMemory(e) {
+            e.preventDefault();
+            const id = document.getElementById("memory-id").value;
+            const date = document.getElementById("memory-date").value.trim();
+            const tag = document.getElementById("memory-tag").value.trim() || "Nuestro Momento";
+            const title = document.getElementById("memory-title").value.trim();
+            const description = document.getElementById("memory-desc").value.trim();
+            const image = document.getElementById("memory-image-data").value || "https://placehold.co/800x500/FFE0E6/590D22?text=Fran+%26+Vanessa";
+
+            if (id) {
+                const idx = appState.memories.findIndex(m => m.id === id);
+                if (idx !== -1) {
+                    appState.memories[idx] = { id, date, tag, title, description, image };
+                }
+                showToast("Recuerdo actualizado ✨");
+            } else {
+                appState.memories.push({
+                    id: "mem-" + Date.now(),
+                    date,
+                    tag,
+                    title,
+                    description,
+                    image
+                });
+                showToast("¡Nuevo capítulo agregado a su historia! ❤️");
+            }
+
+            persistState();
+            renderAll();
+            closeMemoryModal();
+        }
+
+        function deleteMemory(id) {
+            appState.memories = appState.memories.filter(m => m.id !== id);
+            persistState();
+            renderAll();
+            showToast("Recuerdo eliminado");
+        }
+
+        function moveMemory(index, direction) {
+            const targetIndex = index + direction;
+            if (targetIndex < 0 || targetIndex >= appState.memories.length) return;
+            const temp = appState.memories[index];
+            appState.memories[index] = appState.memories[targetIndex];
+            appState.memories[targetIndex] = temp;
+            persistState();
+            renderAll();
+        }
+
+        // Compresor de imágenes subidas desde el dispositivo a DataURL (base64)
+        function handleImageUpload(event, previewImgId, hiddenInputId, callback) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const MAX_WIDTH = 950;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > MAX_WIDTH) {
+                        height = Math.round((height * MAX_WIDTH) / width);
+                        width = MAX_WIDTH;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.82);
+                    if (previewImgId) document.getElementById(previewImgId).src = compressedDataUrl;
+                    if (hiddenInputId) document.getElementById(hiddenInputId).value = compressedDataUrl;
+                    if (callback) callback(compressedDataUrl);
+                    showToast("Foto cargada correctamente 📸");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewUrlImage(url, previewImgId, hiddenInputId) {
+            if (!url) return;
+            document.getElementById(previewImgId).src = url;
+            document.getElementById(hiddenInputId).value = url;
+        }
+
+        function openPhotoModal() {
+            const modal = document.getElementById("generic-edit-modal");
+            document.getElementById("generic-modal-title").textContent = "Cambiar Foto Principal";
+            document.getElementById("generic-modal-body").innerHTML = `
+                <div class="space-y-4">
+                    <div class="rounded-2xl overflow-hidden h-48 bg-blush border border-roseDeep/25">
+                        <img id="cover-preview-modal" src="${appState.coverPhoto}" class="w-full h-full object-cover">
+                    </div>
+                    <label class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-roseDeep text-white text-xs font-semibold cursor-pointer hover:bg-burgundy transition">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                        <span>Seleccionar foto de mi galería</span>
+                        <input type="file" accept="image/*" onchange="handleImageUpload(event, 'cover-preview-modal', 'cover-temp-val')" class="hidden">
+                    </label>
+                    <input type="url" id="cover-url-input" placeholder="O pega una URL de imagen..." oninput="previewUrlImage(this.value, 'cover-preview-modal', 'cover-temp-val')" class="w-full px-3 py-2 rounded-xl border border-roseDeep/25 text-xs">
+                    <input type="hidden" id="cover-temp-val" value="${appState.coverPhoto}">
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button onclick="closeGenericModal()" class="px-4 py-2 rounded-full text-xs text-burgundy">Cancelar</button>
+                        <button onclick="saveCoverPhoto()" class="px-5 py-2 rounded-full bg-burgundy text-white text-xs font-semibold">Guardar Foto</button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function saveCoverPhoto() {
+            const newPhoto = document.getElementById("cover-temp-val").value;
+            if (newPhoto) {
+                appState.coverPhoto = newPhoto;
+                persistState();
+                renderAll();
+                showToast("Foto de portada actualizada ❤️");
+            }
+            closeGenericModal();
+        }
+
+        function openQuickMemoryPhotoModal(memoryId) {
+            const mem = appState.memories.find(m => m.id === memoryId);
+            if (!mem) return;
+            const modal = document.getElementById("generic-edit-modal");
+            document.getElementById("generic-modal-title").textContent = "Cambiar Foto del Recuerdo";
+            document.getElementById("generic-modal-body").innerHTML = `
+                <div class="space-y-4">
+                    <p class="text-xs text-burgundy/75 font-medium">${escapeHtml(mem.title)}</p>
+                    <div class="rounded-2xl overflow-hidden h-48 bg-blush border border-roseDeep/25">
+                        <img id="mem-quick-preview" src="${mem.image}" class="w-full h-full object-cover">
+                    </div>
+                    <label class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-roseDeep text-white text-xs font-semibold cursor-pointer hover:bg-burgundy transition">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                        <span>Subir nueva foto desde mi dispositivo</span>
+                        <input type="file" accept="image/*" onchange="handleImageUpload(event, 'mem-quick-preview', 'mem-quick-temp-val')" class="hidden">
+                    </label>
+                    <input type="url" placeholder="O pega aquí el enlace (URL) de otra foto..." oninput="previewUrlImage(this.value, 'mem-quick-preview', 'mem-quick-temp-val')" class="w-full px-3 py-2 rounded-xl border border-roseDeep/25 text-xs">
+                    <input type="hidden" id="mem-quick-temp-val" value="${mem.image}">
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button onclick="closeGenericModal()" class="px-4 py-2 rounded-full text-xs text-burgundy">Cancelar</button>
+                        <button onclick="saveQuickMemoryPhoto('${mem.id}')" class="px-5 py-2 rounded-full bg-burgundy text-white text-xs font-semibold">Guardar Foto</button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function saveQuickMemoryPhoto(memoryId) {
+            const newPhoto = document.getElementById("mem-quick-temp-val").value;
+            const idx = appState.memories.findIndex(m => m.id === memoryId);
+            if (idx !== -1 && newPhoto) {
+                appState.memories[idx].image = newPhoto;
+                persistState();
+                renderAll();
+                showToast("Foto del recuerdo actualizada 📸");
+            }
+            closeGenericModal();
+        }
+
+        function saveHeroText() {
+            appState.subtitle = document.getElementById("edit-subtitle-input").value.trim();
+            persistState();
+            renderAll();
+            closeGenericModal();
+            showToast("Frase actualizada ✨");
+        }
+
+        function editProposalLetter() {
+            const modal = document.getElementById("generic-edit-modal");
+            document.getElementById("generic-modal-title").textContent = "Editar Carta de Pedida";
+            document.getElementById("generic-modal-body").innerHTML = `
+                <div class="space-y-4">
+                    <textarea id="edit-proposal-input" rows="5" class="w-full px-3 py-2 rounded-xl border border-roseDeep/25 text-sm">${escapeHtml(appState.proposalLetter)}</textarea>
+                    <div class="flex justify-end gap-2">
+                        <button onclick="closeGenericModal()" class="px-4 py-2 rounded-full text-xs text-burgundy">Cancelar</button>
+                        <button onclick="saveProposalLetter()" class="px-5 py-2 rounded-full bg-burgundy text-white text-xs font-semibold">Guardar Carta</button>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function saveProposalLetter() {
+            appState.proposalLetter = document.getElementById("edit-proposal-input").value.trim();
+            persistState();
+            renderAll();
+            closeGenericModal();
+            showToast("Carta actualizada 💌");
+        }
+
+        function closeGenericModal() {
+            const modal = document.getElementById("generic-edit-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // =================================================================
+        // EXPORTAR / COMPARTIR ARCHIVO INDEX.HTML AUTOCONTENIDO
+        // =================================================================
+        function openShareModal() {
+            const modal = document.getElementById("share-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            lucide.createIcons();
+        }
+
+        function closeShareModal() {
+            const modal = document.getElementById("share-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function downloadUpdatedHTML() {
+            const wasEditing = isEditMode;
+            if (wasEditing) toggleEditMode();
+
+            const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+            const serializedState = JSON.stringify(appState);
+
+            const updatedHtml = rawHtml.replace(
+                /\/\*__INITIAL_DATA_START__\*\/[\s\S]*?\/\*__INITIAL_DATA_END__\*\//,
+                `/*__INITIAL_DATA_START__*/${serializedState}/*__INITIAL_DATA_END__*/`
+            );
+
+            const blob = new Blob([updatedHtml], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "index.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast("¡Archivo index.html descargado listo para subir y compartir! ❤️");
+        }
+
+        function exportJSON() {
+            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "fran-y-vanessa-historia.json";
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Respaldo JSON descargado");
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (imported && imported.memories) {
+                        appState = Object.assign({}, DEFAULT_STATE, imported);
+                        persistState();
+                        renderAll();
+                        showToast("¡Historia cargada con éxito! ❤️");
+                    }
+                } catch (err) {
+                    showToast("Archivo JSON no válido");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetToDefaultData() {
+            localStorage.removeItem(STORAGE_KEY);
+            appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            renderAll();
+            closeShareModal();
+            showToast("Página restaurada a valores iniciales");
+        }
+
+        // =================================================================
+        // CONTADOR DE TIEMPO (Días, Horas, Minutos, Segundos)
+        // =================================================================
+        function updateCountdown() {
+            const dEl = document.getElementById("timer-days");
+            const hEl = document.getElementById("timer-hours");
+            const miEl = document.getElementById("timer-minutes");
+            const sEl = document.getElementById("timer-seconds");
+
+            // Permanece en 00:00:00:00 hasta que Treisy Vanessa pulse "¡Sí, quiero!"
+            if (!appState.proposalAccepted) {
+                dEl.textContent = "00";
+                hEl.textContent = "00";
+                miEl.textContent = "00";
+                sEl.textContent = "00";
+                return;
+            }
+
+            const start = new Date(appState.startDateISO);
+            const now = new Date();
+            const diffMs = now.getTime() - start.getTime();
+
+            if (isNaN(start.getTime()) || diffMs <= 0) {
+                dEl.textContent = "00";
+                hEl.textContent = "00";
+                miEl.textContent = "00";
+                sEl.textContent = "00";
+                return;
+            }
+
+            const totalSeconds = Math.floor(diffMs / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            dEl.textContent = String(days).padStart(2, "0");
+            hEl.textContent = String(hours).padStart(2, "0");
+            miEl.textContent = String(minutes).padStart(2, "0");
+            sEl.textContent = String(seconds).padStart(2, "0");
+        }
+
+        // =================================================================
+        // CASCADA ROMÁNTICA EN CANVAS HTML5 (Pétalos rojos, corazones carmesí, destellos)
+        // =================================================================
+        let cascadeEnabled = true;
+        let cascadeParticles = [];
+        let cascadeBoostMultiplier = 1;
+
+        function initCascadeCanvas() {
+            const canvas = document.getElementById("cascade-canvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeCanvas();
+            window.addEventListener("resize", resizeCanvas);
+
+            const redPalette = [
+                "#D90429", // Rojo pasión intenso
+                "#EF233C", // Rojo brillante
+                "#A4133C", // Carmesí profundo
+                "#FF4D6D", // Rosa carmesí vivo
+                "#C9184A", // Rubí romántico
+                "#E5B84B"  // Destello dorado suave
+            ];
+
+            function createParticle(startAtTop = false) {
+                const types = ["heart", "petal", "petal", "sparkle"];
+                const type = types[Math.floor(Math.random() * types.length)];
+                const isGold = type === "sparkle" && Math.random() > 0.35;
+                const color = isGold ? "#E5B84B" : redPalette[Math.floor(Math.random() * (redPalette.length - 1))];
+
+                return {
+                    x: Math.random() * canvas.width,
+                    y: startAtTop ? -25 - Math.random() * 140 : Math.random() * canvas.height,
+                    size: type === "sparkle" ? Math.random() * 3.5 + 2 : Math.random() * 11 + 8,
+                    speedY: Math.random() * 1.9 + 1.1,
+                    driftX: (Math.random() - 0.5) * 0.75,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    swaySpeed: Math.random() * 0.025 + 0.012,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotationSpeed: (Math.random() - 0.5) * 0.04,
+                    opacity: Math.random() * 0.45 + 0.38,
+                    type: type,
+                    color: color
+                };
+            }
+
+            // Abundancia tipo cascada continua adaptada a pantalla
+            const targetCount = Math.min(130, Math.max(75, Math.floor(window.innerWidth / 11)));
+            cascadeParticles = Array.from({ length: targetCount }, () => createParticle(false));
+
+            function drawHeart(ctx, size) {
+                const s = size * 0.55;
+                ctx.beginPath();
+                ctx.moveTo(0, s * 0.35);
+                ctx.bezierCurveTo(-s, -s * 0.45, -s * 1.5, s * 0.65, 0, s * 1.45);
+                ctx.bezierCurveTo(s * 1.5, s * 0.65, s, -s * 0.45, 0, s * 0.35);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            function drawPetal(ctx, size) {
+                ctx.beginPath();
+                ctx.moveTo(0, -size * 0.7);
+                ctx.bezierCurveTo(size * 0.75, -size * 0.35, size * 0.65, size * 0.55, 0, size * 0.85);
+                ctx.bezierCurveTo(-size * 0.65, size * 0.55, -size * 0.75, -size * 0.35, 0, -size * 0.7);
+                ctx.closePath();
+                ctx.fill();
+            }
+
+            function animateCascade() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                if (cascadeEnabled) {
+                    for (let i = 0; i < cascadeParticles.length; i++) {
+                        const p = cascadeParticles[i];
+                        p.swayPhase += p.swaySpeed;
+                        p.y += p.speedY * cascadeBoostMultiplier;
+                        p.x += p.driftX + Math.sin(p.swayPhase) * 0.65;
+                        p.rotation += p.rotationSpeed;
+
+                        if (p.y > canvas.height + 30) {
+                            cascadeParticles[i] = createParticle(true);
+                            continue;
+                        }
+                        if (p.x < -30) p.x = canvas.width + 20;
+                        if (p.x > canvas.width + 30) p.x = -20;
+
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rotation);
+                        ctx.globalAlpha = p.opacity;
+                        ctx.fillStyle = p.color;
+
+                        if (p.type === "heart") {
+                            ctx.shadowColor = "rgba(217, 4, 41, 0.25)";
+                            ctx.shadowBlur = 6;
+                            drawHeart(ctx, p.size);
+                        } else if (p.type === "petal") {
+                            drawPetal(ctx, p.size);
+                        } else {
+                            ctx.shadowColor = p.color;
+                            ctx.shadowBlur = 8;
+                            ctx.beginPath();
+                            ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                        ctx.restore();
+                    }
+                }
+
+                requestAnimationFrame(animateCascade);
+            }
+
+            animateCascade();
+        }
+
+        function boostCascadeTemporarily() {
+            cascadeBoostMultiplier = 2.4;
+            setTimeout(() => {
+                cascadeBoostMultiplier = 1;
+            }, 3500);
+        }
+
+        function toggleCascade() {
+            cascadeEnabled = !cascadeEnabled;
+            const label = document.getElementById("cascade-btn-text");
+            const canvas = document.getElementById("cascade-canvas");
+            if (cascadeEnabled) {
+                label.textContent = "Cascada: Activa";
+                canvas.style.opacity = "1";
+                showToast("Cascada romántica activada 🌹");
+            } else {
+                label.textContent = "Cascada: Pausada";
+                canvas.style.opacity = "0";
+                showToast("Cascada pausada");
+            }
+        }
+
+        // Observador de aparición suave al hacer scroll
+        function observeRevealElements() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+        }
+
+        function escapeHtml(text) {
+            if (!text) return "";
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Inicialización al cargar la página
+        window.addEventListener("DOMContentLoaded", () => {
+            initSecretLockScreen();
+            renderAll();
+            switchPage("presentacion");
+            initCascadeCanvas();
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>
