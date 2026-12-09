@@ -17,6 +17,136 @@
     <!-- Canvas Confetti para la celebración del "Sí" -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
+    <!-- Firebase SDK para sincronizar la fecha y el estado del "Sí" sin subir a GitHub -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== "undefined" ? __app_id : "fran-vanessa-historia";
+        const rawConfig = typeof __firebase_config !== "undefined" ? __firebase_config : "";
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let unsubscribeRemoteYes = null;
+
+        function getProposalDocRef() {
+            if (!db || !currentUser) return null;
+            return doc(db, "artifacts", appId, "public", "data", "fran_vanessa_state", "proposal_live");
+        }
+
+        function attachRemoteYesListener() {
+            const docRef = getProposalDocRef();
+            if (!docRef) return;
+            if (unsubscribeRemoteYes) {
+                unsubscribeRemoteYes();
+            }
+
+            unsubscribeRemoteYes = onSnapshot(docRef, (snap) => {
+                if (!snap.exists()) return;
+                const remote = snap.data();
+                if (!remote) return;
+
+                let changed = false;
+                if (typeof remote.proposalAccepted === "boolean" && remote.proposalAccepted !== appState.proposalAccepted) {
+                    appState.proposalAccepted = remote.proposalAccepted;
+                    changed = true;
+                }
+                if (remote.acceptedAtISO && remote.acceptedAtISO !== appState.acceptedAtISO) {
+                    appState.acceptedAtISO = remote.acceptedAtISO;
+                    changed = true;
+                }
+                if (remote.acceptedExactRecord && remote.acceptedExactRecord !== appState.acceptedExactRecord) {
+                    appState.acceptedExactRecord = remote.acceptedExactRecord;
+                    changed = true;
+                }
+                if (remote.startDateISO && remote.startDateISO !== appState.startDateISO) {
+                    appState.startDateISO = remote.startDateISO;
+                    changed = true;
+                }
+                if (remote.startDateLabel && remote.startDateLabel !== appState.startDateLabel) {
+                    appState.startDateLabel = remote.startDateLabel;
+                    changed = true;
+                }
+                if (typeof remote.customStartDateSet === "boolean") {
+                    appState.customStartDateSet = remote.customStartDateSet;
+                }
+
+                if (changed) {
+                    if (typeof persistState === "function") persistState();
+                    if (typeof renderAll === "function") renderAll();
+                }
+            }, (err) => {
+                console.warn("Sincronización en escucha:", err);
+            });
+        }
+
+        window.syncProposalToCloud = async function(payload) {
+            try {
+                if (!db || !currentUser) return;
+                const docRef = getProposalDocRef();
+                if (!docRef) return;
+                await setDoc(docRef, {
+                    proposalAccepted: Boolean(payload.proposalAccepted),
+                    acceptedAtISO: payload.acceptedAtISO || null,
+                    acceptedExactRecord: payload.acceptedExactRecord || null,
+                    startDateISO: payload.startDateISO || null,
+                    startDateLabel: payload.startDateLabel || null,
+                    customStartDateSet: Boolean(payload.customStartDateSet),
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (e) {
+                console.warn("No se pudo guardar en nube:", e);
+            }
+        };
+
+        async function initCloudSync() {
+            if (!rawConfig) return;
+            try {
+                const firebaseConfig = JSON.parse(rawConfig);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                const docRef = getProposalDocRef();
+                const existing = await getDoc(docRef);
+                if (existing.exists()) {
+                    const remote = existing.data();
+                    if (remote && typeof remote.proposalAccepted === "boolean") {
+                        appState.proposalAccepted = remote.proposalAccepted;
+                        if (remote.acceptedAtISO) appState.acceptedAtISO = remote.acceptedAtISO;
+                        if (remote.acceptedExactRecord) appState.acceptedExactRecord = remote.acceptedExactRecord;
+                        if (remote.startDateISO) appState.startDateISO = remote.startDateISO;
+                        if (remote.startDateLabel) appState.startDateLabel = remote.startDateLabel;
+                        if (typeof remote.customStartDateSet === "boolean") {
+                            appState.customStartDateSet = remote.customStartDateSet;
+                        }
+                        if (typeof persistState === "function") persistState();
+                        if (typeof renderAll === "function") renderAll();
+                    }
+                } else if (appState.proposalAccepted) {
+                    await window.syncProposalToCloud(appState);
+                }
+
+                attachRemoteYesListener();
+            } catch (e) {
+                console.warn("Sincronización no disponible en este entorno:", e);
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            initCloudSync();
+        });
+    </script>
+
     <script>
         if (typeof tailwind !== 'undefined') {
             tailwind.config = {
@@ -1483,6 +1613,9 @@
             }
 
             persistState();
+            if (typeof window.syncProposalToCloud === "function") {
+                window.syncProposalToCloud(appState);
+            }
             renderAll();
             playLoveSong();
             triggerYesCascadeBurst();
@@ -1534,6 +1667,9 @@
             const pill = document.getElementById("floating-music-pill");
             if (pill) pill.classList.add("hidden");
             persistState();
+            if (typeof window.syncProposalToCloud === "function") {
+                window.syncProposalToCloud(appState);
+            }
             renderAll();
             showToast("Estado del 'Sí' reiniciado. Listo para vivir la sorpresa ❤️");
         }
@@ -1634,6 +1770,9 @@
             }
 
             persistState();
+            if (typeof window.syncProposalToCloud === "function") {
+                window.syncProposalToCloud(appState);
+            }
             renderAll();
             closeGenericModal();
             showToast("Fecha y contador actualizados ❤️");
